@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #FAFAF8;
+    color: #1A1A1A;
+    font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    color: #1A1A1A;
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    color: #5F5F5F;
+  }
+}
+
+/* GOOGLE ANTIGRAVITY DRIFTING CONFETTI PARTICLES ANIMATION */
+@keyframes particleDrift {
+  0% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-18px) rotate(180deg) scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0px) rotate(360deg) scale(1);
+    opacity: 0.7;
+  }
+}
+
+@keyframes particleTwinkle {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.9;
+  }
+}
+
+.animate-particle-drift-1 {
+  animation: particleDrift 8s ease-in-out infinite;
+}
+
+.animate-particle-drift-2 {
+  animation: particleDrift 12s ease-in-out infinite reverse;
+}
+
+.animate-particle-twinkle {
+  animation: particleTwinkle 5s ease-in-out infinite;
+}
+
+/* ANTIGRAVITY LIGHT CARDS & 3D HOVER EFFECTS */
+.card-antigravity-light {
+  background-color: #FFFFFF;
+  border: 1px solid #EBEBE6;
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-antigravity-light:hover {
+  border-color: #D4D4CE;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+  transform: translateY(-4px) scale(1.01);
+}
+
+.card-3d-tilt {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  perspective: 800px;
+}
+
+.card-3d-tilt:hover {
+  transform: translateY(-4px) rotateX(1.5deg) scale(1.01);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* PILL INPUTS & BUTTONS */
+.antigravity-pill-input {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E2DF;
+  border-radius: 9999px;
+  color: #1A1A1A;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.antigravity-pill-input:focus {
+  background-color: #FFFFFF;
+  border-color: #1A1A1A;
+  box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1), 0 4px 12px rgba(0, 0, 0, 0.05);
+  outline: none;
+}
+
+.btn-antigravity-primary {
+  background-color: #1A1A1A;
+  color: #FFFFFF;
+  font-weight: 700;
+  border-radius: 9999px;
+  box-shadow: 0 4px 16px rgba(26, 26, 26, 0.2);
+  transition: all 0.25s ease;
+}
+
+.btn-antigravity-primary:hover {
+  background-color: #000000;
+  box-shadow: 0 8px 24px rgba(26, 26, 26, 0.3);
+  transform: scale(1.04) translateY(-1px);
+}
+
+.btn-antigravity-secondary {
+  background-color: #FFFFFF;
+  color: #1A1A1A;
+  border: 1px solid #E2E2DF;
+  font-weight: 600;
+  border-radius: 9999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s ease;
+}
+
+.btn-antigravity-secondary:hover {
+  border-color: #1A1A1A;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transform: scale(1.03) translateY(-1px);
+}
+
+/* Custom Scrollbar for Light Theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAFAF8;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4D4CE;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A0A09A;
+}
+
+/* Printable Certificate Styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-certificate, .printable-certificate * {
+    visibility: visible;
+  }
+  .printable-certificate {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 2rem;
+    background: #ffffff !important;
+    color: #1A1A1A !important;
+    border: 4px double #1A1A1A !important;
+  }
+}
